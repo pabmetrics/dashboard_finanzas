@@ -309,8 +309,11 @@ class Regla(BaseModel):
 
 
 @app.get("/api/categorias")
-def categorias():
-    return otros.CATEGORIAS
+def categorias(con=Depends(db)):
+    """Las de serie más las creadas desde la app (las que usan las reglas)."""
+    propias = [r[0] for r in con.execute("SELECT DISTINCT categoria FROM reglas ORDER BY categoria")
+               if r[0] not in otros.CATEGORIAS]
+    return otros.CATEGORIAS + propias
 
 
 @app.post("/api/reglas")

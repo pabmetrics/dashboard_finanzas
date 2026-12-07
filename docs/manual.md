@@ -97,7 +97,9 @@ El plan tiene dos bloques, como la hoja *Plan* del Excel:
 La pestaña *Gastos* usa los movimientos de los bancos importados:
 - **Las transferencias entre tus cuentas no cuentan** como gasto ni como ingreso.
 - Las categorías salen de **reglas**: si el concepto contiene "mercadona", va a Alimentación.
+- Las reglas se aplican **solas al importar**. Si encajan varias, gana la más específica (el texto más largo).
 - Para corregir o enseñar una regla, **toca el movimiento**, ajusta el texto ("cuando el concepto contenga…") y elige la categoría. Se aplica a todos los movimientos que encajan, los de ahora y los que importes después.
+- **¿Falta una categoría?** Al tocar un movimiento, pulsa **+ Nueva**, escribe el nombre y queda creada.
 - Para movimientos entre tus cuentas o hacia tus brókers, usa **Transferencia interna** o **Inversión**. Así no cuentan como gasto.
 
 ## De dónde sale cada número

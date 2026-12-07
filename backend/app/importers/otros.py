@@ -33,7 +33,7 @@ REGLAS = [
     ("redondeo", "Transferencia interna", "Transferencia"), ("traspaso", "Transferencia interna", "Transferencia"),
 ]
 
-CATEGORIAS = ["Alimentación", "Vivienda", "Transporte", "Ocio", "Salud", "Educación", "Gastos financieros",
+CATEGORIAS = ["Alimentación", "Vivienda", "Transporte", "Ocio", "Deporte", "Salud", "Educación", "Gastos financieros",
               "Compras", "Otros gastos", "Inversión", "Salario", "Dividendo", "Cobro de interés",
               "Transferencia interna"]
 

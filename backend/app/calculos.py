@@ -252,6 +252,9 @@ def inversiones(con, fecha=None):
                 if p["titulos"] > 1e-6:
                     latente += p["ganancia"]
                     posiciones_abiertas.append({**p, "cuenta": c["nombre"], "cuenta_id": c["id"]})
+                    if p["realizado"]:  # venta parcial: también cuenta en la realizada, que se vea en la lista
+                        vendidas.append({"nombre": f"{p['nombre']} (venta parcial)", "cuenta": c["nombre"],
+                                         "realizado": p["realizado"]})
                 elif p["realizado"]:
                     vendidas.append({"nombre": p["nombre"], "cuenta": c["nombre"], "realizado": p["realizado"]})
             if d["flujos"]["caja"]:

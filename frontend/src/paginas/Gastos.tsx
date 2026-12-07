@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useCategorias } from '../categorias'
+import { olvidarCategorias, useCategorias } from '../categorias'
 import { api, fechaCorta, fmt, fmtSigno, mesCorto, type Movimientos } from '../api'
 import { Cargando, Dato, ErrorCaja, Tarjeta } from '../ui'
 
@@ -81,9 +81,11 @@ function Categorizar({ concepto, alGuardar }: { concepto: string; alGuardar: () 
   // propuesta: el concepto sin números finales (p. ej. "GRUPO SUP AHORRAMAS 950" -> "grupo sup ahorramas")
   const [patron, setPatron] = useState(concepto.toLowerCase().replace(/[*#]\S*/g, '').replace(/[\d\s]+$/g, '').trim())
   const [estado, setEstado] = useState<string>()
+  const [nueva, setNueva] = useState<string>()
   const guardar = async (cat: string) => {
     try {
       const r = await api.regla(patron, cat)
+      if (!categorias.includes(cat)) olvidarCategorias()
       setEstado(`✓ ${r.movimientos_actualizados} movimientos`)
       setTimeout(alGuardar, 600)
     } catch (e) { setEstado('⚠️ ' + (e as Error).message) }
@@ -97,7 +99,16 @@ function Categorizar({ concepto, alGuardar }: { concepto: string; alGuardar: () 
         {categorias.map(c => (
           <button key={c} onClick={() => guardar(c)} className="rounded-full border border-line px-2.5 py-1 text-xs text-tx2 active:bg-s1">{c}</button>
         ))}
+        <button onClick={() => setNueva('')} className="rounded-full border border-dashed border-line px-2.5 py-1 text-xs text-acc">+ Nueva</button>
       </div>
+      {nueva !== undefined && (
+        <div className="flex gap-2 mt-2">
+          <input autoFocus placeholder="Nombre de la categoría" value={nueva} onChange={e => setNueva(e.target.value)}
+            className="flex-1 rounded-md bg-s1 border border-line px-2 py-1.5 text-sm outline-none focus:border-acc" />
+          <button disabled={!nueva.trim()} onClick={() => guardar(nueva.trim())}
+            className="rounded-md bg-acc px-3 text-sm text-white disabled:opacity-50">Crear</button>
+        </div>
+      )}
       {estado && <p className="text-xs text-tx2 mt-2">{estado}</p>}
     </div>
   )
